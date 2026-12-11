@@ -1,0 +1,7 @@
+# Never commit local patient encounters, audio, or clinical exports
+data/encounters/
+data/exports/
+data/latest-ehr-payload.txt
+node_modules/
+.DS_Store
+Thumbs.db

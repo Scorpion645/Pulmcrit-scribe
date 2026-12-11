@@ -14,6 +14,7 @@ test('GitHub Pages docs/ static bundle is complete and browser-compatible', asyn
     'styles.css',
     'app.js',
     'audioStore.js',
+    'browserWhisper.js',
     'localClientEngine.js',
     'manifest.webmanifest',
     'sw.js',

@@ -36,7 +36,8 @@
         <h2>Ambient Interview &amp; Dictation</h2>
         <div class="controls-row">
           <select id="captureEngine" title="Transcription Engine">
-            <option value="hybrid">Browser Speech + Local Audio Backup</option>
+            <option value="hybrid">Browser Speech (Live) + Local Audio</option>
+            <option value="browser-whisper">On-Device Browser Whisper (Offline AI)</option>
             <option value="whisper">Local Whisper Server (127.0.0.1:8080)</option>
           </select>
           <button id="btnSample" class="small" title="Load sample ICU/Pulm patient interview">Load ICU Sample</button>
@@ -47,12 +48,17 @@
         <button id="btnRecord" class="record-btn">Start Dictation (Ctrl+Shift+D)</button>
         <button id="btnSpeakerClinician" class="small">+ Clinician:</button>
         <button id="btnSpeakerPatient" class="small">+ Patient:</button>
+        <button id="btnTranscribeSaved" class="small" title="Transcribe locally saved audio with Browser Whisper or Local Whisper">Transcribe Audio</button>
         <button id="btnDownloadAudio" class="small">Download Audio</button>
       </div>
 
       <div class="meter-wrap">
         <canvas id="vuCanvas" width="420" height="28"></canvas>
         <span id="chunkBadge" class="hint">0 audio chunks saved locally</span>
+      </div>
+
+      <div id="dictationStatus" class="hint" style="min-height: 20px; padding: 4px 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;">
+        Ready. Press Start Dictation, speak, and watch live text appear below.
       </div>
 
       <textarea

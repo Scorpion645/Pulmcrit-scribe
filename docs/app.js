@@ -1,4 +1,5 @@
 import { saveAudioChunk, getSessionAudioChunks, clearSessionAudio } from './audioStore.js';
+import { transcribeBlobInBrowser, getBrowserWhisperPipeline } from './browserWhisper.js';
 import {
   getSavedBridgeUrl,
   setSavedBridgeUrl,
@@ -28,6 +29,7 @@ const state = {
   analyser: null,
   vuRaf: null,
   recognition: null,
+  lastInterimText: '',
   wakeLock: null,
   chunkCount: 0,
   currentEncounter: null,
@@ -51,6 +53,22 @@ Order STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or 
 Order blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.
 Start methylprednisolone 40 mg IV q12h and scheduled DuoNeb q4h. Order CTPA if D-dimer elevated or refractory hypoxemia.
 insert copd exacerbation plan`;
+
+function setDictationStatus(msg, tone = 'normal') {
+  const el = $('dictationStatus');
+  if (!el) return;
+  el.textContent = msg;
+  if (tone === 'error') {
+    el.style.color = '#fca5a5';
+    el.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+  } else if (tone === 'ok') {
+    el.style.color = '#6ee7b7';
+    el.style.borderColor = 'rgba(52, 211, 153, 0.5)';
+  } else {
+    el.style.color = 'var(--muted)';
+    el.style.borderColor = 'var(--border)';
+  }
+}
 
 function formatElapsed(ms) {
   const sec = Math.floor(ms / 1000);
@@ -104,43 +122,6 @@ function drawVuMeter() {
   state.vuRaf = requestAnimationFrame(drawVuMeter);
 }
 
-async function sendChunkToLocalWhisper(blob) {
-  const whisperUrl = ($('whisperUrlInput').value.trim() || 'http://127.0.0.1:8080').replace(/\/$/, '');
-  try {
-    let data = null;
-    if (state.bridgeOnline) {
-      const res = await fetch(`${state.bridgeUrl}/api/transcribe?whisperUrl=${encodeURIComponent(whisperUrl)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': blob.type || 'audio/webm' },
-        body: blob
-      });
-      if (res.ok) data = await res.json();
-    } else {
-      // Direct browser -> local whisper.cpp server call (works when Whisper allows CORS)
-      const form = new FormData();
-      form.append('file', blob, 'dictation.webm');
-      form.append('temperature', '0.0');
-      form.append('response_format', 'json');
-      form.append('prompt', getWhisperMedicalPrompt());
-      const res = await fetch(`${whisperUrl}/inference`, { method: 'POST', body: form });
-      if (res.ok) {
-        const raw = await res.json();
-        const norm = normalizeInBrowser(raw.text || '');
-        data = { normalizedText: norm.normalizedText, matchedTerms: norm.matchedTerms };
-      }
-    }
-
-    if (data?.normalizedText) {
-      const box = $('transcriptInput');
-      const spacer = box.value && !box.value.endsWith('\n') && !box.value.endsWith(' ') ? ' ' : '';
-      box.value += spacer + data.normalizedText;
-      renderMatchedTerms(data.matchedTerms || []);
-    }
-  } catch {
-    // Audio remains persisted safely in IndexedDB even if Whisper server is offline
-  }
-}
-
 async function normalizeLiveSegment(segment) {
   if (state.bridgeOnline) {
     try {
@@ -155,18 +136,117 @@ async function normalizeLiveSegment(segment) {
   return normalizeInBrowser(segment);
 }
 
+async function appendNormalizedTranscript(rawText) {
+  if (!rawText || !rawText.trim()) return;
+  const norm = await normalizeLiveSegment(rawText);
+  const box = $('transcriptInput');
+  const spacer = box.value && !box.value.endsWith('\n') && !box.value.endsWith(' ') ? ' ' : '';
+  box.value += spacer + (norm.normalizedText || rawText.trim());
+  renderMatchedTerms(norm.matchedTerms || []);
+}
+
+async function sendBlobToLocalWhisper(blob) {
+  const whisperUrl = ($('whisperUrlInput').value.trim() || 'http://127.0.0.1:8080').replace(/\/$/, '');
+  try {
+    let data = null;
+    if (state.bridgeOnline) {
+      const res = await fetch(`${state.bridgeUrl}/api/transcribe?whisperUrl=${encodeURIComponent(whisperUrl)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type || 'audio/webm' },
+        body: blob
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        setDictationStatus(errBody.error || `Local Whisper returned HTTP ${res.status}`, 'error');
+        return false;
+      }
+      data = await res.json();
+    } else {
+      const form = new FormData();
+      form.append('file', blob, 'dictation.webm');
+      form.append('temperature', '0.0');
+      form.append('response_format', 'json');
+      form.append('prompt', getWhisperMedicalPrompt());
+      const res = await fetch(`${whisperUrl}/inference`, { method: 'POST', body: form });
+      if (!res.ok) {
+        setDictationStatus(`Local Whisper returned HTTP ${res.status}`, 'error');
+        return false;
+      }
+      const raw = await res.json();
+      const norm = normalizeInBrowser(raw.text || '');
+      data = { normalizedText: norm.normalizedText, matchedTerms: norm.matchedTerms };
+    }
+
+    if (data?.normalizedText) {
+      const box = $('transcriptInput');
+      const spacer = box.value && !box.value.endsWith('\n') && !box.value.endsWith(' ') ? ' ' : '';
+      box.value += spacer + data.normalizedText;
+      renderMatchedTerms(data.matchedTerms || []);
+      setDictationStatus('Transcribed via Local Whisper Server.', 'ok');
+      return true;
+    }
+  } catch (err) {
+    setDictationStatus(
+      `Local Whisper unreachable at ${whisperUrl} (${err.message}). Audio saved locally — switch engine to "On-Device Browser Whisper" or "Browser Speech".`,
+      'error'
+    );
+  }
+  return false;
+}
+
+async function transcribeSavedSessionAudio() {
+  const chunks = await getSessionAudioChunks(state.sessionId);
+  if (!chunks.length) {
+    setDictationStatus('No saved audio chunks in this session yet.', 'error');
+    return;
+  }
+  const combined = new Blob(chunks.map((c) => c.blob), { type: chunks[0].mimeType || 'audio/webm' });
+  const engine = $('captureEngine').value;
+
+  if (engine === 'whisper') {
+    setDictationStatus('Sending saved audio to Local Whisper Server...');
+    await sendBlobToLocalWhisper(combined);
+    return;
+  }
+
+  // Run 100% offline in-browser Whisper (Transformers.js)
+  try {
+    setDictationStatus('Loading/running On-Device Browser Whisper (first load caches ~75 MB model locally)...');
+    const text = await transcribeBlobInBrowser(combined, {
+      onProgress: (info) => {
+        if (info?.status === 'progress' && typeof info.progress === 'number') {
+          setDictationStatus(`Downloading local Whisper model: ${Math.round(info.progress)}% (${info.file || ''})`);
+        }
+      }
+    });
+    if (text) {
+      await appendNormalizedTranscript(text);
+      setDictationStatus('On-Device Browser Whisper transcription complete.', 'ok');
+    } else {
+      setDictationStatus('No speech detected in the recorded audio.', 'error');
+    }
+  } catch (err) {
+    setDictationStatus(
+      `In-browser Whisper could not run (${err.message}). Your network may block model download or WebAudio decoding; try Browser Speech or Local Whisper Server.`,
+      'error'
+    );
+  }
+}
+
 async function startRecording() {
   if (state.recording) return;
+
   try {
     state.mediaStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
     });
   } catch (err) {
-    alert(`Microphone access failed: ${err.message}`);
+    setDictationStatus(`Microphone access denied or unavailable: ${err.message}`, 'error');
     return;
   }
 
   state.recording = true;
+  state.lastInterimText = '';
   state.recStartTime = Date.now();
   updateRecUI();
   state.timerInterval = setInterval(updateRecUI, 500);
@@ -203,48 +283,94 @@ async function startRecording() {
     });
     state.chunkCount += 1;
     $('chunkBadge').textContent = `${state.chunkCount} audio chunk(s) saved locally`;
+  };
 
-    if ($('captureEngine').value === 'whisper') {
-      await sendChunkToLocalWhisper(ev.data);
+  state.mediaRecorder.onstop = async () => {
+    const engine = $('captureEngine').value;
+    if (engine === 'browser-whisper' || engine === 'whisper') {
+      await transcribeSavedSessionAudio();
     }
   };
 
   state.mediaRecorder.start(10000);
 
+  const engine = $('captureEngine').value;
+  if (engine === 'browser-whisper') {
+    setDictationStatus('Recording audio locally... Preloading On-Device Browser Whisper (will transcribe on Stop).', 'ok');
+    getBrowserWhisperPipeline().catch(() => {});
+    return;
+  }
+
+  if (engine === 'whisper') {
+    setDictationStatus('Recording audio locally... Will transcribe via Local Whisper Server on Stop.', 'ok');
+    return;
+  }
+
+  // Hybrid Browser SpeechRecognition mode
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if ($('captureEngine').value === 'hybrid' && SpeechRec) {
-    const rec = new SpeechRec();
-    rec.continuous = true;
-    rec.interimResults = false;
-    rec.lang = 'en-US';
-    rec.onresult = async (event) => {
-      let segment = '';
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        if (event.results[i].isFinal) {
-          segment += event.results[i][0].transcript + ' ';
-        }
+  if (!SpeechRec) {
+    setDictationStatus(
+      'This browser does not support live Web Speech API. Recording audio locally — click Stop or switch to "On-Device Browser Whisper" to transcribe!',
+      'error'
+    );
+    return;
+  }
+
+  const rec = new SpeechRec();
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.lang = 'en-US';
+
+  rec.onstart = () => {
+    setDictationStatus('Listening live (Browser Speech + Local Audio Backup)... Speak now.', 'ok');
+  };
+
+  rec.onresult = async (event) => {
+    let finalSegment = '';
+    let interimSegment = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcriptPart = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalSegment += transcriptPart + ' ';
+      } else {
+        interimSegment += transcriptPart;
       }
-      if (segment.trim()) {
-        const norm = await normalizeLiveSegment(segment);
-        const box = $('transcriptInput');
-        const spacer = box.value && !box.value.endsWith('\n') && !box.value.endsWith(' ') ? ' ' : '';
-        box.value += spacer + (norm.normalizedText || segment.trim());
-        renderMatchedTerms(norm.matchedTerms || []);
-      }
-    };
-    rec.onend = () => {
-      if (state.recording && state.recognition === rec) {
-        try { rec.start(); } catch {}
-      }
-    };
-    try {
-      rec.start();
-      state.recognition = rec;
-    } catch {}
+    }
+    state.lastInterimText = interimSegment.trim();
+    if (state.lastInterimText) {
+      setDictationStatus(`Hearing: "${state.lastInterimText}"`, 'ok');
+    }
+    if (finalSegment.trim()) {
+      state.lastInterimText = '';
+      await appendNormalizedTranscript(finalSegment);
+      setDictationStatus('Listening live... Captured phrase.', 'ok');
+    }
+  };
+
+  rec.onerror = (event) => {
+    if (event.error === 'no-speech') return;
+    const hint =
+      event.error === 'network' || event.error === 'service-not-allowed'
+        ? 'Browser speech service blocked by work firewall/browser. Switch engine to "On-Device Browser Whisper" and click "Transcribe Audio".'
+        : `Speech recognition error (${event.error}). Audio is still being saved locally — you can click "Transcribe Audio" after stopping.`;
+    setDictationStatus(hint, 'error');
+  };
+
+  rec.onend = () => {
+    if (state.recording && state.recognition === rec) {
+      try { rec.start(); } catch {}
+    }
+  };
+
+  try {
+    rec.start();
+    state.recognition = rec;
+  } catch (err) {
+    setDictationStatus(`Could not start Browser Speech (${err.message}). Audio still recording locally.`, 'error');
   }
 }
 
-function stopRecording() {
+async function stopRecording() {
   if (!state.recording) return;
   state.recording = false;
   clearInterval(state.timerInterval);
@@ -254,7 +380,14 @@ function stopRecording() {
     const rec = state.recognition;
     state.recognition = null;
     try { rec.stop(); } catch {}
+    // Flush any unfinalized interim speech if user clicked Stop immediately after speaking
+    if (state.lastInterimText) {
+      const flushed = state.lastInterimText;
+      state.lastInterimText = '';
+      await appendNormalizedTranscript(flushed);
+    }
   }
+
   if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
     try { state.mediaRecorder.stop(); } catch {}
   }
@@ -464,7 +597,6 @@ async function triggerHotkeyBridge(action) {
     });
     return;
   }
-  // Standalone fallback: copy directly to clipboard
   if (action === 'paste-orders' && state.currentEncounter?.ordersPlainText) {
     await copyText(state.currentEncounter.ordersPlainText, 'EHR Orders');
   } else if (state.currentEncounter?.ehrPlainText) {
@@ -669,9 +801,11 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
 
 // Controls
 $('btnRecord').onclick = toggleRecording;
+$('btnTranscribeSaved').onclick = transcribeSavedSessionAudio;
 $('btnSample').onclick = () => {
   $('transcriptInput').value = SAMPLE_INTERVIEW;
   normalizeInputNow();
+  setDictationStatus('Loaded ICU COPD/Sepsis sample. Click "Structure Consult & Extract Orders".', 'ok');
 };
 $('btnNormalize').onclick = normalizeInputNow;
 $('btnGenerate').onclick = structureConsult;
@@ -683,6 +817,7 @@ $('btnClear').onclick = async () => {
   $('chunkBadge').textContent = '0 audio chunks saved locally';
   $('transcriptInput').value = '';
   $('termTags').innerHTML = '';
+  setDictationStatus('Ready for new encounter.');
 };
 
 $('btnSpeakerClinician').onclick = () => {

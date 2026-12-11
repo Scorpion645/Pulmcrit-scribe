@@ -1,10 +1,11 @@
-const CACHE_NAME = 'pulmcrit-scribe-v2';
+const CACHE_NAME = 'pulmcrit-scribe-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './audioStore.js',
+  './browserWhisper.js',
   './localClientEngine.js',
   './core/pulmCritGlossary.js',
   './core/voiceMacros.js',
