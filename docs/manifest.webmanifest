@@ -1,0 +1,18 @@
+{
+  "name": "PulmCrit Scribe",
+  "short_name": "PulmCrit",
+  "description": "Local-only Pulmonary & Critical Care medical dictation, ambient interview structurer, and multistep order automation.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

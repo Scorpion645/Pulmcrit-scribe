@@ -1,0 +1,651 @@
+{
+  "id": "enc-1796966073549-5bd94b",
+  "rawTranscript": "Consult for acute hypoxemic and hypercapnic respiratory failure in the ICU.\nClinician: Can you tell me when your shortness of breath started and if you have had fevers or sputum?\nPatient: It got much worse over the past 3 days with thick yellow phlegm, chills, and I can barely walk to the bathroom without gasping.\nClinician: History of COPD GOLD 3, 45 pack-years smoking history, and prior hospitalization for pneumonia last winter. Home medications include fluticasone-umeclidinium-vilanterol (Trelegy) daily, albuterol PRN, and no known drug allergies. Occupational history negative for asbestos or bird exposure.\nVital signs: BP 92/54, HR 116, Temp 38.6, SpO2 88% on HFNC FiO2 60% at 50 L/min.\nPhysical exam: Tachypneic with accessory muscle use, bilateral expiratory wheezes and coarse crackles at the right lung base, trace bilateral ankle edema.\nDiagnostics: ABG shows pH 7.28, PaCO2 58, PaO2 64, lactate 2.9, procalcitonin 4.2. CXR shows right lower lobe consolidation with hyperinflated lungs.\nAssessment and Plan: Acute hypercapnic and hypoxemic respiratory failure secondary to severe COPD exacerbation and community-acquired pneumonia with sepsis.\nOrder STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.\nOrder blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.\nStart methylprednisolone (Solu-Medrol) 40 mg IV q12h and scheduled albuterol-ipratropium (DuoNeb) q4h. Order CTPA if D-dimer elevated or refractory hypoxemia.\ninsert COPD exacerbation plan",
+  "engineUsed": "local-deterministic-clinical-nlp",
+  "normalizedTranscript": "Consult for acute hypoxemic and hypercapnic respiratory failure in the ICU.\nClinician: Can you tell me when your shortness of breath started and if you have had fevers or sputum?\nPatient: It got much worse over the past 3 days with thick yellow phlegm, chills, and I can barely walk to the bathroom without gasping.\nClinician: History of COPD GOLD 3, 45 pack-years smoking history, and prior hospitalization for pneumonia last winter. Home medications include fluticasone-umeclidinium-vilanterol (fluticasone-umeclidinium-vilanterol (Trelegy)) daily, albuterol PRN, and no known drug allergies. Occupational history negative for asbestos or bird exposure.\nVital signs: BP 92/54, HR 116, Temp 38.6, SpO2 88% on HFNC FiO2 60% at 50 L/min.\nPhysical exam: Tachypneic with accessory muscle use, bilateral expiratory wheezes and coarse crackles at the right lung base, trace bilateral ankle edema.\nDiagnostics: ABG shows pH 7.28, PaCO2 58, PaO2 64, lactate 2.9, procalcitonin 4.2. CXR shows right lower lobe consolidation with hyperinflated lungs.\nAssessment and Plan: Acute hypercapnic and hypoxemic respiratory failure secondary to severe COPD exacerbation and community-acquired pneumonia with sepsis.\nOrder STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.\nOrder blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.\nStart methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h. Order CTPA if D-dimer elevated or refractory hypoxemia.\n\nAcute COPD Exacerbation: Scheduled nebulized albuterol-ipratropium (DuoNeb) q4-6h PRN q2h, systemic corticosteroids (prednisone 40 mg PO daily x 5 days or methylprednisolone if NPO/severe), controlled O2 targeting SpO2 88-92% to avoid worsening hypercapnia. Obtain ABG/VBG; initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress. Empiric antibiotics (e.g., azithromycin or doxycycline; cover Pseudomonas if bronchiectasis/prior isolation) for purulent sputum or severe exacerbation.",
+  "matchedTerms": [
+    "FiO2",
+    "PaO2",
+    "PaCO2",
+    "SpO2",
+    "BiPAP",
+    "HFNC",
+    "COPD",
+    "ABG",
+    "CTPA",
+    "CXR",
+    "azithromycin",
+    "methylprednisolone (Solu-Medrol)",
+    "albuterol-ipratropium (DuoNeb)",
+    "fluticasone-umeclidinium-vilanterol (Trelegy)",
+    "ceftriaxone",
+    "procalcitonin"
+  ],
+  "appliedMacros": [
+    {
+      "id": "copd-exacerbation",
+      "name": "Acute COPD Exacerbation Plan",
+      "section": "assessmentPlan",
+      "trigger": "insert copd exacerbation plan"
+    }
+  ],
+  "metrics": {
+    "abg": {
+      "pH": 7.28,
+      "PaCO2": 58,
+      "PaO2": 64,
+      "HCO3": null,
+      "lactate": 2.9
+    },
+    "ventilator": {
+      "mode": "HFNC",
+      "FiO2": 60,
+      "PEEP": null,
+      "VT": null,
+      "Pplat": null
+    },
+    "pfts": null,
+    "pfRatio": 107,
+    "packYears": 45
+  },
+  "sections": {
+    "reasonForConsult": "Consult for acute hypoxemic and hypercapnic respiratory failure in the ICU.",
+    "hpi": "Clinician: Can you tell me when your shortness of breath started and if you have had fevers or sputum? Patient: It got much worse over the past 3 days with thick yellow phlegm, chills, and I can barely walk to the bathroom without gasping. Empiric antibiotics (e.g., azithromycin or doxycycline; cover Pseudomonas if bronchiectasis/prior isolation) for purulent sputum or severe exacerbation.",
+    "pmhPsh": "Clinician: History of COPD GOLD 3, 45 pack-years smoking history, and prior hospitalization for pneumonia last winter.",
+    "medicationsAllergies": "Home medications include fluticasone-umeclidinium-vilanterol (fluticasone-umeclidinium-vilanterol (Trelegy)) daily, albuterol PRN, and no known drug allergies.",
+    "socialExposureHistory": "Occupational history negative for asbestos or bird exposure.",
+    "ros": "Pertinent cardiopulmonary ROS integrated into HPI.",
+    "vitalsVentilator": "Parsed Respiratory/Ventilator Settings: Mode: HFNC | FiO2: 60%\nVital signs: BP 92/54, HR 116, Temp 38.6, SpO2 88% on HFNC FiO2 60% at 50 L/min.\nAcute COPD Exacerbation: Scheduled nebulized albuterol-ipratropium (DuoNeb) q4-6h PRN q2h, systemic corticosteroids (prednisone 40 mg PO daily x 5 days or methylprednisolone if NPO/severe), controlled O2 targeting SpO2 88-92% to avoid worsening hypercapnia.",
+    "physicalExam": "Physical exam: Tachypneic with accessory muscle use, bilateral expiratory wheezes and coarse crackles at the right lung base, trace bilateral ankle edema.",
+    "diagnostics": "Parsed ABG Summary: pH 7.28, PaCO2 58, PaO2 64, P/F ratio 107\nDiagnostics: ABG shows pH 7.28, PaCO2 58, PaO2 64, lactate 2.9, procalcitonin 4.2.\nCXR shows right lower lobe consolidation with hyperinflated lungs.",
+    "assessmentPlan": "Assessment and Plan: Acute hypercapnic and hypoxemic respiratory failure secondary to severe COPD exacerbation and community-acquired pneumonia with sepsis.\nOrder STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.\nOrder blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.\nStart methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h.\nOrder CTPA if D-dimer elevated or refractory hypoxemia.\nObtain ABG/VBG; initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress.",
+    "procedures": ""
+  },
+  "orders": [
+    {
+      "id": "ord-1",
+      "category": "labs",
+      "categoryLabel": "Laboratory & Microbiology",
+      "text": "Order STAT ABG",
+      "priority": "stat",
+      "conditionOrTiming": null,
+      "stepNumber": 1,
+      "dependsOn": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-2",
+      "category": "respiratory_vent",
+      "categoryLabel": "Respiratory & Ventilator",
+      "text": "if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate",
+      "priority": "routine",
+      "conditionOrTiming": "if pH < 7",
+      "stepNumber": 2,
+      "dependsOn": "Step 1",
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-3",
+      "category": "labs",
+      "categoryLabel": "Laboratory & Microbiology",
+      "text": "repeat ABG in 45 minutes",
+      "priority": "routine",
+      "conditionOrTiming": "in 45 minutes",
+      "stepNumber": 3,
+      "dependsOn": "Step 2",
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-4",
+      "category": "labs",
+      "categoryLabel": "Laboratory & Microbiology",
+      "text": "Order blood cultures x2 and sputum culture",
+      "priority": "routine",
+      "conditionOrTiming": null,
+      "stepNumber": 1,
+      "dependsOn": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-5",
+      "category": "medications",
+      "categoryLabel": "Medications & Infusions",
+      "text": "start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily",
+      "priority": "routine",
+      "conditionOrTiming": "daily",
+      "stepNumber": 2,
+      "dependsOn": "Step 1",
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-6",
+      "category": "clinical_decision",
+      "categoryLabel": "Conditional / Escalation Step",
+      "text": "de-escalate antibiotics based on 48h cultures and procalcitonin",
+      "priority": "routine",
+      "conditionOrTiming": null,
+      "stepNumber": 3,
+      "dependsOn": "Step 2",
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-7",
+      "category": "medications",
+      "categoryLabel": "Medications & Infusions",
+      "text": "Start methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h",
+      "priority": "routine",
+      "conditionOrTiming": "q12h",
+      "stepNumber": 1,
+      "dependsOn": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-8",
+      "category": "imaging",
+      "categoryLabel": "Imaging & Diagnostics",
+      "text": "Order CTPA if D-dimer elevated or refractory hypoxemia",
+      "priority": "routine",
+      "conditionOrTiming": "if D-dimer elevated or refractory hypoxemia",
+      "stepNumber": 1,
+      "dependsOn": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-9",
+      "category": "labs",
+      "categoryLabel": "Laboratory & Microbiology",
+      "text": "Obtain ABG/VBG",
+      "priority": "routine",
+      "conditionOrTiming": null,
+      "stepNumber": 1,
+      "dependsOn": null,
+      "status": "pending_review"
+    },
+    {
+      "id": "ord-10",
+      "category": "respiratory_vent",
+      "categoryLabel": "Respiratory & Ventilator",
+      "text": "initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress",
+      "priority": "routine",
+      "conditionOrTiming": "if pH < 7",
+      "stepNumber": 2,
+      "dependsOn": "Step 1",
+      "status": "pending_review"
+    }
+  ],
+  "multistepWorkflows": [
+    {
+      "id": "wf-1",
+      "title": "Laboratory & Microbiology Sequence (3 steps)",
+      "sourceSentence": "Order STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.",
+      "steps": [
+        {
+          "id": "ord-1",
+          "category": "labs",
+          "categoryLabel": "Laboratory & Microbiology",
+          "text": "Order STAT ABG",
+          "priority": "stat",
+          "conditionOrTiming": null,
+          "stepNumber": 1,
+          "dependsOn": null,
+          "status": "pending_review"
+        },
+        {
+          "id": "ord-2",
+          "category": "respiratory_vent",
+          "categoryLabel": "Respiratory & Ventilator",
+          "text": "if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate",
+          "priority": "routine",
+          "conditionOrTiming": "if pH < 7",
+          "stepNumber": 2,
+          "dependsOn": "Step 1",
+          "status": "pending_review"
+        },
+        {
+          "id": "ord-3",
+          "category": "labs",
+          "categoryLabel": "Laboratory & Microbiology",
+          "text": "repeat ABG in 45 minutes",
+          "priority": "routine",
+          "conditionOrTiming": "in 45 minutes",
+          "stepNumber": 3,
+          "dependsOn": "Step 2",
+          "status": "pending_review"
+        }
+      ]
+    },
+    {
+      "id": "wf-2",
+      "title": "Laboratory & Microbiology Sequence (3 steps)",
+      "sourceSentence": "Order blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.",
+      "steps": [
+        {
+          "id": "ord-4",
+          "category": "labs",
+          "categoryLabel": "Laboratory & Microbiology",
+          "text": "Order blood cultures x2 and sputum culture",
+          "priority": "routine",
+          "conditionOrTiming": null,
+          "stepNumber": 1,
+          "dependsOn": null,
+          "status": "pending_review"
+        },
+        {
+          "id": "ord-5",
+          "category": "medications",
+          "categoryLabel": "Medications & Infusions",
+          "text": "start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily",
+          "priority": "routine",
+          "conditionOrTiming": "daily",
+          "stepNumber": 2,
+          "dependsOn": "Step 1",
+          "status": "pending_review"
+        },
+        {
+          "id": "ord-6",
+          "category": "clinical_decision",
+          "categoryLabel": "Conditional / Escalation Step",
+          "text": "de-escalate antibiotics based on 48h cultures and procalcitonin",
+          "priority": "routine",
+          "conditionOrTiming": null,
+          "stepNumber": 3,
+          "dependsOn": "Step 2",
+          "status": "pending_review"
+        }
+      ]
+    },
+    {
+      "id": "wf-3",
+      "title": "Laboratory & Microbiology Sequence (2 steps)",
+      "sourceSentence": "Obtain ABG/VBG; initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress.",
+      "steps": [
+        {
+          "id": "ord-9",
+          "category": "labs",
+          "categoryLabel": "Laboratory & Microbiology",
+          "text": "Obtain ABG/VBG",
+          "priority": "routine",
+          "conditionOrTiming": null,
+          "stepNumber": 1,
+          "dependsOn": null,
+          "status": "pending_review"
+        },
+        {
+          "id": "ord-10",
+          "category": "respiratory_vent",
+          "categoryLabel": "Respiratory & Ventilator",
+          "text": "initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress",
+          "priority": "routine",
+          "conditionOrTiming": "if pH < 7",
+          "stepNumber": 2,
+          "dependsOn": "Step 1",
+          "status": "pending_review"
+        }
+      ]
+    }
+  ],
+  "ehrPlainText": "PULMONARY & CRITICAL CARE CONSULTATION NOTE\nGenerated: 12/11/2026, 00:17:33\n\nREASON FOR CONSULT:\nConsult for acute hypoxemic and hypercapnic respiratory failure in the ICU.\n\nHISTORY OF PRESENT ILLNESS:\nClinician: Can you tell me when your shortness of breath started and if you have had fevers or sputum? Patient: It got much worse over the past 3 days with thick yellow phlegm, chills, and I can barely walk to the bathroom without gasping. Empiric antibiotics (e.g., azithromycin or doxycycline; cover Pseudomonas if bronchiectasis/prior isolation) for purulent sputum or severe exacerbation.\n\nPAST MEDICAL / SURGICAL HISTORY:\nClinician: History of COPD GOLD 3, 45 pack-years smoking history, and prior hospitalization for pneumonia last winter.\n\nMEDICATIONS & ALLERGIES:\nHome medications include fluticasone-umeclidinium-vilanterol (fluticasone-umeclidinium-vilanterol (Trelegy)) daily, albuterol PRN, and no known drug allergies.\n\nSOCIAL & EXPOSURE HISTORY:\nOccupational history negative for asbestos or bird exposure.\n\nREVIEW OF SYSTEMS:\nPertinent cardiopulmonary ROS integrated into HPI.\n\nVITALS & RESPIRATORY / VENTILATOR SUPPORT:\nParsed Respiratory/Ventilator Settings: Mode: HFNC | FiO2: 60%\nVital signs: BP 92/54, HR 116, Temp 38.6, SpO2 88% on HFNC FiO2 60% at 50 L/min.\nAcute COPD Exacerbation: Scheduled nebulized albuterol-ipratropium (DuoNeb) q4-6h PRN q2h, systemic corticosteroids (prednisone 40 mg PO daily x 5 days or methylprednisolone if NPO/severe), controlled O2 targeting SpO2 88-92% to avoid worsening hypercapnia.\n\nPHYSICAL EXAMINATION:\nPhysical exam: Tachypneic with accessory muscle use, bilateral expiratory wheezes and coarse crackles at the right lung base, trace bilateral ankle edema.\n\nDIAGNOSTICS (ABG / LABS / PFTs / IMAGING):\nParsed ABG Summary: pH 7.28, PaCO2 58, PaO2 64, P/F ratio 107\nDiagnostics: ABG shows pH 7.28, PaCO2 58, PaO2 64, lactate 2.9, procalcitonin 4.2.\nCXR shows right lower lobe consolidation with hyperinflated lungs.\n\nASSESSMENT & PLAN:\nAssessment and Plan: Acute hypercapnic and hypoxemic respiratory failure secondary to severe COPD exacerbation and community-acquired pneumonia with sepsis.\nOrder STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.\nOrder blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.\nStart methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h.\nOrder CTPA if D-dimer elevated or refractory hypoxemia.\nObtain ABG/VBG; initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress.\n\n=== PULMONARY & CRITICAL CARE ORDERS ===\n\n[Laboratory & Microbiology]\n- [STAT] Order STAT ABG\n- repeat ABG in 45 minutes (in 45 minutes) -> after Step 2\n- Order blood cultures x2 and sputum culture\n- Obtain ABG/VBG\n\n[Respiratory & Ventilator]\n- if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate (if pH < 7) -> after Step 1\n- initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress (if pH < 7) -> after Step 1\n\n[Medications & Infusions]\n- start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily (daily) -> after Step 1\n- Start methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h (q12h)\n\n[Conditional / Escalation Step]\n- de-escalate antibiotics based on 48h cultures and procalcitonin -> after Step 2\n\n[Imaging & Diagnostics]\n- Order CTPA if D-dimer elevated or refractory hypoxemia (if D-dimer elevated or refractory hypoxemia)\n\n[Multistep Conditional Sequences]\n* Laboratory & Microbiology Sequence (3 steps):\n  1. Order STAT ABG\n  2. if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate\n  3. repeat ABG in 45 minutes\n* Laboratory & Microbiology Sequence (3 steps):\n  1. Order blood cultures x2 and sputum culture\n  2. start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily\n  3. de-escalate antibiotics based on 48h cultures and procalcitonin\n* Laboratory & Microbiology Sequence (2 steps):\n  1. Obtain ABG/VBG\n  2. initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress",
+  "ordersPlainText": "=== PULMONARY & CRITICAL CARE ORDERS ===\n\n[Laboratory & Microbiology]\n- [STAT] Order STAT ABG\n- repeat ABG in 45 minutes (in 45 minutes) -> after Step 2\n- Order blood cultures x2 and sputum culture\n- Obtain ABG/VBG\n\n[Respiratory & Ventilator]\n- if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate (if pH < 7) -> after Step 1\n- initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress (if pH < 7) -> after Step 1\n\n[Medications & Infusions]\n- start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily (daily) -> after Step 1\n- Start methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h (q12h)\n\n[Conditional / Escalation Step]\n- de-escalate antibiotics based on 48h cultures and procalcitonin -> after Step 2\n\n[Imaging & Diagnostics]\n- Order CTPA if D-dimer elevated or refractory hypoxemia (if D-dimer elevated or refractory hypoxemia)\n\n[Multistep Conditional Sequences]\n* Laboratory & Microbiology Sequence (3 steps):\n  1. Order STAT ABG\n  2. if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate\n  3. repeat ABG in 45 minutes\n* Laboratory & Microbiology Sequence (3 steps):\n  1. Order blood cultures x2 and sputum culture\n  2. start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily\n  3. de-escalate antibiotics based on 48h cultures and procalcitonin\n* Laboratory & Microbiology Sequence (2 steps):\n  1. Obtain ABG/VBG\n  2. initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress",
+  "markdownNote": "# Pulmonary & Critical Care Consultation Note\n\n\n\n## Reason for Consult\nConsult for acute hypoxemic and hypercapnic respiratory failure in the ICU.\n\n## History of Present Illness\nClinician: Can you tell me when your shortness of breath started and if you have had fevers or sputum? Patient: It got much worse over the past 3 days with thick yellow phlegm, chills, and I can barely walk to the bathroom without gasping. Empiric antibiotics (e.g., azithromycin or doxycycline; cover Pseudomonas if bronchiectasis/prior isolation) for purulent sputum or severe exacerbation.\n\n## Past Medical & Surgical History\nClinician: History of COPD GOLD 3, 45 pack-years smoking history, and prior hospitalization for pneumonia last winter.\n\n## Medications & Allergies\nHome medications include fluticasone-umeclidinium-vilanterol (fluticasone-umeclidinium-vilanterol (Trelegy)) daily, albuterol PRN, and no known drug allergies.\n\n## Social & Exposure History\nOccupational history negative for asbestos or bird exposure.\n\n## Review of Systems\nPertinent cardiopulmonary ROS integrated into HPI.\n\n## Vitals & Respiratory / Ventilator Support\nParsed Respiratory/Ventilator Settings: Mode: HFNC | FiO2: 60%\nVital signs: BP 92/54, HR 116, Temp 38.6, SpO2 88% on HFNC FiO2 60% at 50 L/min.\nAcute COPD Exacerbation: Scheduled nebulized albuterol-ipratropium (DuoNeb) q4-6h PRN q2h, systemic corticosteroids (prednisone 40 mg PO daily x 5 days or methylprednisolone if NPO/severe), controlled O2 targeting SpO2 88-92% to avoid worsening hypercapnia.\n\n## Physical Examination\nPhysical exam: Tachypneic with accessory muscle use, bilateral expiratory wheezes and coarse crackles at the right lung base, trace bilateral ankle edema.\n\n## Diagnostics (ABG / Labs / PFTs / Imaging)\nParsed ABG Summary: pH 7.28, PaCO2 58, PaO2 64, P/F ratio 107\nDiagnostics: ABG shows pH 7.28, PaCO2 58, PaO2 64, lactate 2.9, procalcitonin 4.2.\nCXR shows right lower lobe consolidation with hyperinflated lungs.\n\n## Assessment & Plan\nAssessment and Plan: Acute hypercapnic and hypoxemic respiratory failure secondary to severe COPD exacerbation and community-acquired pneumonia with sepsis.\nOrder STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.\nOrder blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.\nStart methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h.\nOrder CTPA if D-dimer elevated or refractory hypoxemia.\nObtain ABG/VBG; initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress.",
+  "fhirBundle": {
+    "resourceType": "Bundle",
+    "id": "pulmcrit-009b6c21",
+    "type": "collection",
+    "timestamp": "2026-12-11T05:17:33.740Z",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:enc-0e1f8a2e",
+        "resource": {
+          "resourceType": "Encounter",
+          "id": "enc-0e1f8a2e",
+          "status": "in-progress",
+          "class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "IMP",
+            "display": "inpatient encounter"
+          },
+          "serviceType": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "408448007",
+                "display": "Pulmonary medicine / Critical care consult"
+              }
+            ]
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "period": {
+            "start": "2026-12-11T05:17:33.740Z"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:note-b67e1759",
+        "resource": {
+          "resourceType": "DocumentReference",
+          "status": "current",
+          "type": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "11488-4",
+                "display": "Consult note"
+              }
+            ]
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "date": "2026-12-11T05:17:33.740Z",
+          "context": {
+            "encounter": [
+              {
+                "reference": "urn:uuid:enc-0e1f8a2e"
+              }
+            ]
+          },
+          "content": [
+            {
+              "attachment": {
+                "contentType": "text/plain",
+                "data": "UFVMTU9OQVJZICYgQ1JJVElDQUwgQ0FSRSBDT05TVUxUQVRJT04gTk9URQpHZW5lcmF0ZWQ6IDEyLzExLzIwMjYsIDAwOjE3OjMzCgpSRUFTT04gRk9SIENPTlNVTFQ6CkNvbnN1bHQgZm9yIGFjdXRlIGh5cG94ZW1pYyBhbmQgaHlwZXJjYXBuaWMgcmVzcGlyYXRvcnkgZmFpbHVyZSBpbiB0aGUgSUNVLgoKSElTVE9SWSBPRiBQUkVTRU5UIElMTE5FU1M6CkNsaW5pY2lhbjogQ2FuIHlvdSB0ZWxsIG1lIHdoZW4geW91ciBzaG9ydG5lc3Mgb2YgYnJlYXRoIHN0YXJ0ZWQgYW5kIGlmIHlvdSBoYXZlIGhhZCBmZXZlcnMgb3Igc3B1dHVtPyBQYXRpZW50OiBJdCBnb3QgbXVjaCB3b3JzZSBvdmVyIHRoZSBwYXN0IDMgZGF5cyB3aXRoIHRoaWNrIHllbGxvdyBwaGxlZ20sIGNoaWxscywgYW5kIEkgY2FuIGJhcmVseSB3YWxrIHRvIHRoZSBiYXRocm9vbSB3aXRob3V0IGdhc3BpbmcuIEVtcGlyaWMgYW50aWJpb3RpY3MgKGUuZy4sIGF6aXRocm9teWNpbiBvciBkb3h5Y3ljbGluZTsgY292ZXIgUHNldWRvbW9uYXMgaWYgYnJvbmNoaWVjdGFzaXMvcHJpb3IgaXNvbGF0aW9uKSBmb3IgcHVydWxlbnQgc3B1dHVtIG9yIHNldmVyZSBleGFjZXJiYXRpb24uCgpQQVNUIE1FRElDQUwgLyBTVVJHSUNBTCBISVNUT1JZOgpDbGluaWNpYW46IEhpc3Rvcnkgb2YgQ09QRCBHT0xEIDMsIDQ1IHBhY2steWVhcnMgc21va2luZyBoaXN0b3J5LCBhbmQgcHJpb3IgaG9zcGl0YWxpemF0aW9uIGZvciBwbmV1bW9uaWEgbGFzdCB3aW50ZXIuCgpNRURJQ0FUSU9OUyAmIEFMTEVSR0lFUzoKSG9tZSBtZWRpY2F0aW9ucyBpbmNsdWRlIGZsdXRpY2Fzb25lLXVtZWNsaWRpbml1bS12aWxhbnRlcm9sIChmbHV0aWNhc29uZS11bWVjbGlkaW5pdW0tdmlsYW50ZXJvbCAoVHJlbGVneSkpIGRhaWx5LCBhbGJ1dGVyb2wgUFJOLCBhbmQgbm8ga25vd24gZHJ1ZyBhbGxlcmdpZXMuCgpTT0NJQUwgJiBFWFBPU1VSRSBISVNUT1JZOgpPY2N1cGF0aW9uYWwgaGlzdG9yeSBuZWdhdGl2ZSBmb3IgYXNiZXN0b3Mgb3IgYmlyZCBleHBvc3VyZS4KClJFVklFVyBPRiBTWVNURU1TOgpQZXJ0aW5lbnQgY2FyZGlvcHVsbW9uYXJ5IFJPUyBpbnRlZ3JhdGVkIGludG8gSFBJLgoKVklUQUxTICYgUkVTUElSQVRPUlkgLyBWRU5USUxBVE9SIFNVUFBPUlQ6ClBhcnNlZCBSZXNwaXJhdG9yeS9WZW50aWxhdG9yIFNldHRpbmdzOiBNb2RlOiBIRk5DIHwgRmlPMjogNjAlClZpdGFsIHNpZ25zOiBCUCA5Mi81NCwgSFIgMTE2LCBUZW1wIDM4LjYsIFNwTzIgODglIG9uIEhGTkMgRmlPMiA2MCUgYXQgNTAgTC9taW4uCkFjdXRlIENPUEQgRXhhY2VyYmF0aW9uOiBTY2hlZHVsZWQgbmVidWxpemVkIGFsYnV0ZXJvbC1pcHJhdHJvcGl1bSAoRHVvTmViKSBxNC02aCBQUk4gcTJoLCBzeXN0ZW1pYyBjb3J0aWNvc3Rlcm9pZHMgKHByZWRuaXNvbmUgNDAgbWcgUE8gZGFpbHkgeCA1IGRheXMgb3IgbWV0aHlscHJlZG5pc29sb25lIGlmIE5QTy9zZXZlcmUpLCBjb250cm9sbGVkIE8yIHRhcmdldGluZyBTcE8yIDg4LTkyJSB0byBhdm9pZCB3b3JzZW5pbmcgaHlwZXJjYXBuaWEuCgpQSFlTSUNBTCBFWEFNSU5BVElPTjoKUGh5c2ljYWwgZXhhbTogVGFjaHlwbmVpYyB3aXRoIGFjY2Vzc29yeSBtdXNjbGUgdXNlLCBiaWxhdGVyYWwgZXhwaXJhdG9yeSB3aGVlemVzIGFuZCBjb2Fyc2UgY3JhY2tsZXMgYXQgdGhlIHJpZ2h0IGx1bmcgYmFzZSwgdHJhY2UgYmlsYXRlcmFsIGFua2xlIGVkZW1hLgoKRElBR05PU1RJQ1MgKEFCRyAvIExBQlMgLyBQRlRzIC8gSU1BR0lORyk6ClBhcnNlZCBBQkcgU3VtbWFyeTogcEggNy4yOCwgUGFDTzIgNTgsIFBhTzIgNjQsIFAvRiByYXRpbyAxMDcKRGlhZ25vc3RpY3M6IEFCRyBzaG93cyBwSCA3LjI4LCBQYUNPMiA1OCwgUGFPMiA2NCwgbGFjdGF0ZSAyLjksIHByb2NhbGNpdG9uaW4gNC4yLgpDWFIgc2hvd3MgcmlnaHQgbG93ZXIgbG9iZSBjb25zb2xpZGF0aW9uIHdpdGggaHlwZXJpbmZsYXRlZCBsdW5ncy4KCkFTU0VTU01FTlQgJiBQTEFOOgpBc3Nlc3NtZW50IGFuZCBQbGFuOiBBY3V0ZSBoeXBlcmNhcG5pYyBhbmQgaHlwb3hlbWljIHJlc3BpcmF0b3J5IGZhaWx1cmUgc2Vjb25kYXJ5IHRvIHNldmVyZSBDT1BEIGV4YWNlcmJhdGlvbiBhbmQgY29tbXVuaXR5LWFjcXVpcmVkIHBuZXVtb25pYSB3aXRoIHNlcHNpcy4KT3JkZXIgU1RBVCBBQkcsIHRoZW4gaWYgcEggPCA3LjI1IG9yIHdvcnNlbmluZyBlbmNlcGhhbG9wYXRoeSBpbml0aWF0ZSBCaVBBUCBvciBpbnR1YmF0ZSwgdGhlbiByZXBlYXQgQUJHIGluIDQ1IG1pbnV0ZXMuCk9yZGVyIGJsb29kIGN1bHR1cmVzIHgyIGFuZCBzcHV0dW0gY3VsdHVyZSwgdGhlbiBzdGFydCBjZWZ0cmlheG9uZSAyIGcgSVYgZGFpbHkgYW5kIGF6aXRocm9teWNpbiA1MDAgbWcgSVYgZGFpbHksIHRoZW4gZGUtZXNjYWxhdGUgYW50aWJpb3RpY3MgYmFzZWQgb24gNDhoIGN1bHR1cmVzIGFuZCBwcm9jYWxjaXRvbmluLgpTdGFydCBtZXRoeWxwcmVkbmlzb2xvbmUgKFNvbHUtTWVkcm9sKSAobWV0aHlscHJlZG5pc29sb25lIChTb2x1LU1lZHJvbCkpIDQwIG1nIElWIHExMmggYW5kIHNjaGVkdWxlZCBhbGJ1dGVyb2wtaXByYXRyb3BpdW0gKGFsYnV0ZXJvbC1pcHJhdHJvcGl1bSAoRHVvTmViKSkgcTRoLgpPcmRlciBDVFBBIGlmIEQtZGltZXIgZWxldmF0ZWQgb3IgcmVmcmFjdG9yeSBoeXBveGVtaWEuCk9idGFpbiBBQkcvVkJHOyBpbml0aWF0ZSBCaVBBUCBlYXJseSBpZiBwSCA8IDcuMzUgd2l0aCBQYUNPMiA+IDQ1IG1tSGcgb3IgcmVzcGlyYXRvcnkgZGlzdHJlc3MuCgo9PT0gUFVMTU9OQVJZICYgQ1JJVElDQUwgQ0FSRSBPUkRFUlMgPT09CgpbTGFib3JhdG9yeSAmIE1pY3JvYmlvbG9neV0KLSBbU1RBVF0gT3JkZXIgU1RBVCBBQkcKLSByZXBlYXQgQUJHIGluIDQ1IG1pbnV0ZXMgKGluIDQ1IG1pbnV0ZXMpIC0+IGFmdGVyIFN0ZXAgMgotIE9yZGVyIGJsb29kIGN1bHR1cmVzIHgyIGFuZCBzcHV0dW0gY3VsdHVyZQotIE9idGFpbiBBQkcvVkJHCgpbUmVzcGlyYXRvcnkgJiBWZW50aWxhdG9yXQotIGlmIHBIIDwgNy4yNSBvciB3b3JzZW5pbmcgZW5jZXBoYWxvcGF0aHkgaW5pdGlhdGUgQmlQQVAgb3IgaW50dWJhdGUgKGlmIHBIIDwgNykgLT4gYWZ0ZXIgU3RlcCAxCi0gaW5pdGlhdGUgQmlQQVAgZWFybHkgaWYgcEggPCA3LjM1IHdpdGggUGFDTzIgPiA0NSBtbUhnIG9yIHJlc3BpcmF0b3J5IGRpc3RyZXNzIChpZiBwSCA8IDcpIC0+IGFmdGVyIFN0ZXAgMQoKW01lZGljYXRpb25zICYgSW5mdXNpb25zXQotIHN0YXJ0IGNlZnRyaWF4b25lIDIgZyBJViBkYWlseSBhbmQgYXppdGhyb215Y2luIDUwMCBtZyBJViBkYWlseSAoZGFpbHkpIC0+IGFmdGVyIFN0ZXAgMQotIFN0YXJ0IG1ldGh5bHByZWRuaXNvbG9uZSAoU29sdS1NZWRyb2wpIChtZXRoeWxwcmVkbmlzb2xvbmUgKFNvbHUtTWVkcm9sKSkgNDAgbWcgSVYgcTEyaCBhbmQgc2NoZWR1bGVkIGFsYnV0ZXJvbC1pcHJhdHJvcGl1bSAoYWxidXRlcm9sLWlwcmF0cm9waXVtIChEdW9OZWIpKSBxNGggKHExMmgpCgpbQ29uZGl0aW9uYWwgLyBFc2NhbGF0aW9uIFN0ZXBdCi0gZGUtZXNjYWxhdGUgYW50aWJpb3RpY3MgYmFzZWQgb24gNDhoIGN1bHR1cmVzIGFuZCBwcm9jYWxjaXRvbmluIC0+IGFmdGVyIFN0ZXAgMgoKW0ltYWdpbmcgJiBEaWFnbm9zdGljc10KLSBPcmRlciBDVFBBIGlmIEQtZGltZXIgZWxldmF0ZWQgb3IgcmVmcmFjdG9yeSBoeXBveGVtaWEgKGlmIEQtZGltZXIgZWxldmF0ZWQgb3IgcmVmcmFjdG9yeSBoeXBveGVtaWEpCgpbTXVsdGlzdGVwIENvbmRpdGlvbmFsIFNlcXVlbmNlc10KKiBMYWJvcmF0b3J5ICYgTWljcm9iaW9sb2d5IFNlcXVlbmNlICgzIHN0ZXBzKToKICAxLiBPcmRlciBTVEFUIEFCRwogIDIuIGlmIHBIIDwgNy4yNSBvciB3b3JzZW5pbmcgZW5jZXBoYWxvcGF0aHkgaW5pdGlhdGUgQmlQQVAgb3IgaW50dWJhdGUKICAzLiByZXBlYXQgQUJHIGluIDQ1IG1pbnV0ZXMKKiBMYWJvcmF0b3J5ICYgTWljcm9iaW9sb2d5IFNlcXVlbmNlICgzIHN0ZXBzKToKICAxLiBPcmRlciBibG9vZCBjdWx0dXJlcyB4MiBhbmQgc3B1dHVtIGN1bHR1cmUKICAyLiBzdGFydCBjZWZ0cmlheG9uZSAyIGcgSVYgZGFpbHkgYW5kIGF6aXRocm9teWNpbiA1MDAgbWcgSVYgZGFpbHkKICAzLiBkZS1lc2NhbGF0ZSBhbnRpYmlvdGljcyBiYXNlZCBvbiA0OGggY3VsdHVyZXMgYW5kIHByb2NhbGNpdG9uaW4KKiBMYWJvcmF0b3J5ICYgTWljcm9iaW9sb2d5IFNlcXVlbmNlICgyIHN0ZXBzKToKICAxLiBPYnRhaW4gQUJHL1ZCRwogIDIuIGluaXRpYXRlIEJpUEFQIGVhcmx5IGlmIHBIIDwgNy4zNSB3aXRoIFBhQ08yID4gNDUgbW1IZyBvciByZXNwaXJhdG9yeSBkaXN0cmVzcw==",
+                "title": "Pulmonary & Critical Care Consult Note"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-1",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-1",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Laboratory & Microbiology"
+            }
+          ],
+          "priority": "stat",
+          "code": {
+            "text": "Order STAT ABG"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": []
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-2",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-2",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Respiratory & Ventilator"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Depends on Step 1"
+            },
+            {
+              "text": "Timing/Condition: if pH < 7"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-3",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-3",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Laboratory & Microbiology"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "repeat ABG in 45 minutes"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Depends on Step 2"
+            },
+            {
+              "text": "Timing/Condition: in 45 minutes"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-4",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-4",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Laboratory & Microbiology"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "Order blood cultures x2 and sputum culture"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": []
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-5",
+        "resource": {
+          "resourceType": "MedicationRequest",
+          "id": "ord-5",
+          "status": "draft",
+          "intent": "order",
+          "priority": "routine",
+          "medicationCodeableConcept": {
+            "text": "start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Timing/Condition: daily"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-6",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-6",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Conditional / Escalation Step"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "de-escalate antibiotics based on 48h cultures and procalcitonin"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Depends on Step 2"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-7",
+        "resource": {
+          "resourceType": "MedicationRequest",
+          "id": "ord-7",
+          "status": "draft",
+          "intent": "order",
+          "priority": "routine",
+          "medicationCodeableConcept": {
+            "text": "Start methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Timing/Condition: q12h"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-8",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-8",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Imaging & Diagnostics"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "Order CTPA if D-dimer elevated or refractory hypoxemia"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Timing/Condition: if D-dimer elevated or refractory hypoxemia"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-9",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-9",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Laboratory & Microbiology"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "Obtain ABG/VBG"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": []
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ord-10",
+        "resource": {
+          "resourceType": "ServiceRequest",
+          "id": "ord-10",
+          "status": "draft",
+          "intent": "order",
+          "category": [
+            {
+              "text": "Respiratory & Ventilator"
+            }
+          ],
+          "priority": "routine",
+          "code": {
+            "text": "initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress"
+          },
+          "subject": {
+            "reference": "Patient/local-consult-patient"
+          },
+          "encounter": {
+            "reference": "urn:uuid:enc-0e1f8a2e"
+          },
+          "authoredOn": "2026-12-11T05:17:33.740Z",
+          "note": [
+            {
+              "text": "Depends on Step 1"
+            },
+            {
+              "text": "Timing/Condition: if pH < 7"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "updatedAt": "2026-12-11T05:17:33.741Z",
+  "createdAt": "2026-12-11T05:17:33.741Z"
+}

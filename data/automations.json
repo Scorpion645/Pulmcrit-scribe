@@ -1,0 +1,5 @@
+{
+  "webhooks": [],
+  "autoExportFhir": true,
+  "autoCopyLatestToBridgeFile": true
+}

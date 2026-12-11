@@ -1,0 +1,76 @@
+PULMONARY & CRITICAL CARE CONSULTATION NOTE
+Generated: 12/11/2026, 00:17:33
+
+REASON FOR CONSULT:
+Consult for acute hypoxemic and hypercapnic respiratory failure in the ICU.
+
+HISTORY OF PRESENT ILLNESS:
+Clinician: Can you tell me when your shortness of breath started and if you have had fevers or sputum? Patient: It got much worse over the past 3 days with thick yellow phlegm, chills, and I can barely walk to the bathroom without gasping. Empiric antibiotics (e.g., azithromycin or doxycycline; cover Pseudomonas if bronchiectasis/prior isolation) for purulent sputum or severe exacerbation.
+
+PAST MEDICAL / SURGICAL HISTORY:
+Clinician: History of COPD GOLD 3, 45 pack-years smoking history, and prior hospitalization for pneumonia last winter.
+
+MEDICATIONS & ALLERGIES:
+Home medications include fluticasone-umeclidinium-vilanterol (fluticasone-umeclidinium-vilanterol (Trelegy)) daily, albuterol PRN, and no known drug allergies.
+
+SOCIAL & EXPOSURE HISTORY:
+Occupational history negative for asbestos or bird exposure.
+
+REVIEW OF SYSTEMS:
+Pertinent cardiopulmonary ROS integrated into HPI.
+
+VITALS & RESPIRATORY / VENTILATOR SUPPORT:
+Parsed Respiratory/Ventilator Settings: Mode: HFNC | FiO2: 60%
+Vital signs: BP 92/54, HR 116, Temp 38.6, SpO2 88% on HFNC FiO2 60% at 50 L/min.
+Acute COPD Exacerbation: Scheduled nebulized albuterol-ipratropium (DuoNeb) q4-6h PRN q2h, systemic corticosteroids (prednisone 40 mg PO daily x 5 days or methylprednisolone if NPO/severe), controlled O2 targeting SpO2 88-92% to avoid worsening hypercapnia.
+
+PHYSICAL EXAMINATION:
+Physical exam: Tachypneic with accessory muscle use, bilateral expiratory wheezes and coarse crackles at the right lung base, trace bilateral ankle edema.
+
+DIAGNOSTICS (ABG / LABS / PFTs / IMAGING):
+Parsed ABG Summary: pH 7.28, PaCO2 58, PaO2 64, P/F ratio 107
+Diagnostics: ABG shows pH 7.28, PaCO2 58, PaO2 64, lactate 2.9, procalcitonin 4.2.
+CXR shows right lower lobe consolidation with hyperinflated lungs.
+
+ASSESSMENT & PLAN:
+Assessment and Plan: Acute hypercapnic and hypoxemic respiratory failure secondary to severe COPD exacerbation and community-acquired pneumonia with sepsis.
+Order STAT ABG, then if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate, then repeat ABG in 45 minutes.
+Order blood cultures x2 and sputum culture, then start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily, then de-escalate antibiotics based on 48h cultures and procalcitonin.
+Start methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h.
+Order CTPA if D-dimer elevated or refractory hypoxemia.
+Obtain ABG/VBG; initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress.
+
+=== PULMONARY & CRITICAL CARE ORDERS ===
+
+[Laboratory & Microbiology]
+- [STAT] Order STAT ABG
+- repeat ABG in 45 minutes (in 45 minutes) -> after Step 2
+- Order blood cultures x2 and sputum culture
+- Obtain ABG/VBG
+
+[Respiratory & Ventilator]
+- if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate (if pH < 7) -> after Step 1
+- initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress (if pH < 7) -> after Step 1
+
+[Medications & Infusions]
+- start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily (daily) -> after Step 1
+- Start methylprednisolone (Solu-Medrol) (methylprednisolone (Solu-Medrol)) 40 mg IV q12h and scheduled albuterol-ipratropium (albuterol-ipratropium (DuoNeb)) q4h (q12h)
+
+[Conditional / Escalation Step]
+- de-escalate antibiotics based on 48h cultures and procalcitonin -> after Step 2
+
+[Imaging & Diagnostics]
+- Order CTPA if D-dimer elevated or refractory hypoxemia (if D-dimer elevated or refractory hypoxemia)
+
+[Multistep Conditional Sequences]
+* Laboratory & Microbiology Sequence (3 steps):
+  1. Order STAT ABG
+  2. if pH < 7.25 or worsening encephalopathy initiate BiPAP or intubate
+  3. repeat ABG in 45 minutes
+* Laboratory & Microbiology Sequence (3 steps):
+  1. Order blood cultures x2 and sputum culture
+  2. start ceftriaxone 2 g IV daily and azithromycin 500 mg IV daily
+  3. de-escalate antibiotics based on 48h cultures and procalcitonin
+* Laboratory & Microbiology Sequence (2 steps):
+  1. Obtain ABG/VBG
+  2. initiate BiPAP early if pH < 7.35 with PaCO2 > 45 mmHg or respiratory distress

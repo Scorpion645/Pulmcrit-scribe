@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>PulmCrit Scribe — Local Pulm/CC Dictation &amp; Orders</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/icon.svg" alt="PulmCrit Scribe" />
+      <div>
+        <h1>PulmCrit Scribe</h1>
+        <span>100% Local Pulmonary &amp; Critical Care Dictation • Ambient Consult • Orders</span>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span id="pillBridge" class="pill">Hotkey Bridge: Connecting...</span>
+      <span id="pillWhisper" class="pill">Local Whisper: Probing...</span>
+      <span id="pillOllama" class="pill">Local Ollama: Probing...</span>
+      <span id="pillRec" class="pill">Idle • 00:00</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: Audio Capture & Live Dictation / Ambient Interview -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Ambient Interview &amp; Dictation</h2>
+        <div class="controls-row">
+          <select id="captureEngine" title="Transcription Engine">
+            <option value="hybrid">Browser Speech + Local Audio Backup</option>
+            <option value="whisper">Local Whisper Server (127.0.0.1:8080)</option>
+          </select>
+          <button id="btnSample" class="small" title="Load sample ICU/Pulm patient interview">Load ICU Sample</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="btnRecord" class="record-btn">Start Dictation (Ctrl+Shift+D)</button>
+        <button id="btnSpeakerClinician" class="small">+ Clinician:</button>
+        <button id="btnSpeakerPatient" class="small">+ Patient:</button>
+        <button id="btnDownloadAudio" class="small">Download Audio</button>
+      </div>
+
+      <div class="meter-wrap">
+        <canvas id="vuCanvas" width="420" height="28"></canvas>
+        <span id="chunkBadge" class="hint">0 audio chunks saved locally</span>
+      </div>
+
+      <textarea
+        id="transcriptInput"
+        class="transcript-box"
+        placeholder="Speak continuously while interviewing your patient or dictating...&#10;&#10;Examples:&#10;- Say 'insert normal respiratory exam' or 'insert ards protocol' to expand voice macros&#10;- Say ventilator settings ('PRVC VT 420 PEEP 10 FiO2 60%'), ABG ('pH 7.28 PaCO2 58 PaO2 64'), and multistep orders ('Order STAT ABG, then if pH < 7.25 initiate BiPAP, repeat ABG in 45 minutes')."
+      ></textarea>
+
+      <div class="controls-row">
+        <button id="btnNormalize" class="small">Normalize Pulm/CC Terms</button>
+        <button id="btnGenerate" class="primary">Structure Consult &amp; Extract Orders</button>
+        <button id="btnClear" class="small">New Encounter</button>
+      </div>
+
+      <div>
+        <div class="hint" style="margin-bottom: 6px;">Detected Pulm/CC Terminology:</div>
+        <div id="termTags" class="tag-list"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Structured Consult Note, Multistep Orders, Macros, Settings -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabNote">Consult Note</button>
+        <button class="tab-btn" data-tab="tabOrders">Multistep Orders &amp; Automations</button>
+        <button class="tab-btn" data-tab="tabMacros">Voice Macros</button>
+        <button class="tab-btn" data-tab="tabSettings">Encounters &amp; Local AI</button>
+      </div>
+
+      <!-- TAB 1: CONSULT NOTE -->
+      <div id="tabNote" class="tab-pane active">
+        <div class="controls-row">
+          <button id="btnCopyEhr" class="primary small">Copy EHR Plain Text</button>
+          <button id="btnCopyMd" class="small">Copy Markdown</button>
+          <button id="btnDownloadEhr" class="small">Download .txt</button>
+          <button id="btnTriggerPaste" class="small">EHR Auto-Paste (Ctrl+Shift+V)</button>
+          <span id="engineBadge" class="hint"></span>
+        </div>
+        <div id="noteSections" class="tab-pane active" style="gap: 10px;">
+          <div class="section-card">
+            <h3>Ready</h3>
+            <p class="hint">Record an ambient patient interview or click "Load ICU Sample" and then "Structure Consult &amp; Extract Orders" to generate your Pulmonary &amp; Critical Care consult note.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MULTISTEP ORDERS & AUTOMATIONS -->
+      <div id="tabOrders" class="tab-pane">
+        <div class="controls-row">
+          <button id="btnRunAutomation" class="primary small">Run Automation (Export FHIR + Webhooks)</button>
+          <button id="btnCopyOrders" class="small">Copy Orders Text</button>
+          <button id="btnDownloadFhir" class="small">Download FHIR R4 .json</button>
+          <button id="btnTriggerPasteOrders" class="small">EHR Paste Orders (Ctrl+Shift+O)</button>
+        </div>
+        <div id="automationStatus" class="hint"></div>
+        <div id="workflowsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <div id="ordersContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div>
+          <div class="hint" style="margin-bottom:4px;">HL7 FHIR R4 Bundle Preview:</div>
+          <pre id="fhirPreview" class="code-block">{}</pre>
+        </div>
+      </div>
+
+      <!-- TAB 3: VOICE MACROS -->
+      <div id="tabMacros" class="tab-pane">
+        <div class="section-card">
+          <h3>Create Custom Voice Macro</h3>
+          <div class="grid-2" style="margin-top:8px;">
+            <input id="macroName" placeholder="Macro name (e.g., Post-Bronch Orders)" />
+            <input id="macroTriggers" placeholder="Voice triggers (comma-separated)" />
+          </div>
+          <div class="controls-row" style="margin-top:8px;">
+            <select id="macroSection">
+              <option value="assessmentPlan">Assessment &amp; Plan</option>
+              <option value="physicalExam">Physical Exam</option>
+              <option value="procedures">Procedures</option>
+            </select>
+            <button id="btnSaveMacro" class="primary small">Save Custom Macro</button>
+          </div>
+          <textarea id="macroContent" rows="3" style="width:100%; margin-top:8px;" placeholder="Macro clinical text..."></textarea>
+        </div>
+        <div id="macrosList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- TAB 4: ENCOUNTERS & LOCAL AI SETTINGS -->
+      <div id="tabSettings" class="tab-pane">
+        <div class="section-card">
+          <h3>Local AI &amp; iPhone / Desktop Connection</h3>
+          <div class="grid-2" style="margin-top:8px;">
+            <label class="hint">
+              Local Ollama Model (optional)
+              <select id="ollamaModelSelect" style="width:100%; margin-top:4px;">
+                <option value="">Deterministic Clinical NLP Only (Instant)</option>
+              </select>
+            </label>
+            <label class="hint">
+              Local Whisper Server URL
+              <input id="whisperUrlInput" value="http://127.0.0.1:8080" style="width:100%; margin-top:4px;" />
+            </label>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <label class="hint">
+              Optional Local Hotkey Bridge URL (PC/Mac)
+              <input id="bridgeUrlInput" value="http://127.0.0.1:3847" style="width:100%; margin-top:4px;" />
+            </label>
+            <div style="display:flex; align-items:flex-end;">
+              <button id="btnSaveBridgeUrl" class="small">Reconnect Bridge</button>
+            </div>
+          </div>
+          <div id="lanUrlsBox" class="hint" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="section-card">
+          <h3>Local Automation Webhooks (FHIR / n8n / Hospital Intranet)</h3>
+          <div class="grid-2" style="margin-top:8px;">
+            <input id="webhookName" placeholder="Webhook name (e.g., Local EHR Bridge)" />
+            <input id="webhookUrl" placeholder="http://127.0.0.1:5678/webhook/orders" />
+          </div>
+          <div class="controls-row" style="margin-top:8px;">
+            <button id="btnSaveWebhook" class="small">Add / Save Webhook</button>
+          </div>
+          <div id="webhooksList" class="hint" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="section-card">
+          <h3>Saved Local Encounters</h3>
+          <div id="encountersList" style="display:flex; flex-direction:column; gap:6px; margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
